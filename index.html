@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MLBB HELPER BY PITZZ SILENCE</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f0f0f; color: white; padding: 20px; }
+    h1 { text-align: center; }
+    input, select, button { padding: 10px; margin: 5px; }
+    .result { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>MLBB Helper 
+    BY PITZZ SILENCE</h1>
+
+  <div>
+    <input type="text" id="heroName" placeholder="Cari Hero...">
+    <button onclick="searchHero()">Cari</button>
+  </div>
+
+  <div>
+    <select id="roleSelect">
+      <option value="">Pilih Role</option>
+      <option value="Tank">Tank</option>
+      <option value="Fighter">Fighter</option>
+      <option value="Assassin">Assassin</option>
+      <option value="Mage">Mage</option>
+      <option value="Marksman">Marksman</option>
+      <option value="Support">Support</option>
+    </select>
+    <button onclick="showRole()">Lihat Hero Role</button>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    // =======================
+    // MASUKKAN DATA DI SINI
+    // =======================
+      const data = {
+  "Tank": [
+    {
+      "hero": "Lolita",
+      "recommended_items": [
+        "Tough Boots",
+        "Dominance Ice",
+        "Antique Cuirass",
+        "Athena's Shield",
+        "Immortality",
+        "Radiant Armor"
+      ],
+      "counters": ["Karrie", "Lunox", "X.Borg"]
+    },
+    {
+      "hero": "Gloo",
+      "recommended_items": [
+        "Tough Boots",
+        "Cursed Helmet",
+        "Dominance Ice",
+        "Radiant Armor",
+        "Antique Cuirass",
+        "Immortality"
+      ],
+      "counters": ["Karrie", "Esmeralda", "Claude"]
+    },
+    {
+      "hero": "Khufra",
+      "recommended_items": [
+        "Warrior Boots (Roam)",
+        "Cursed Helmet",
+        "Dominance Ice",
+        "Antique Cuirass",
+        "Athena's Shield",
+        "Immortality"
+      ],
+      "counters": ["Lunox", "X.Borg", "Karrie"]
+    },
+    {
+      "hero": "Edith",
+      "recommended_items": [
+        "Tough Boots",
+        "Feather of Heaven",
+        "Oracle",
+        "Antique Cuirass",
+        "Dominance Ice",
+        "Immortality"
+      ],
+      "counters": ["Lunox", "Karrie", "Nathan"]
+    },
+    {
+      "hero": "Johnson",
+      "recommended_items": [
+        "Arcane Boots",
+        "Clock of Destiny",
+        "Lightning Truncheon",
+        "Fleeting Time",
+        "Genius Wand",
+        "Glowing Wand"
+      ],
+      "counters": ["Lunox", "X.Borg", "Claude"]
+    },
+    {
+      "hero": "Chip",
+      "recommended_items": [
+        "Tough Boots",
+        "Athena's Shield",
+        "Radiant Armor",
+        "Antique Cuirass",
+        "Dominance Ice",
+        "Immortality"
+      ],
+      "counters": ["Karrie", "Nathan", "Lunox"]
+    },
+    {
+      "hero": "Tigreal",
+      "recommended_items": [
+        "Warrior Boots",
+        "Dominance Ice",
+        "Athena's Shield",
+        "Antique Cuirass",
+        "Blade Armor",
+        "Immortality"
+      ],
+      "counters": ["Lunox", "X.Borg", "Karrie"]
+    },
+    {
+      "hero": "Uranus",
+      "recommended_items": [
+        "Warrior Boots",
+        "Enchanted Talisman",
+        "Dominance Ice",
+        "Oracle",
+        "Brute Force Breastplate",
+        "Blade Armor"
+      ],
+      "counters": ["Karrie", "Claude", "Dyrroth"]
+    },
+    {
+      "hero": "Hylos",
+      "recommended_items": [
+        "Behemoth Hunter's Tough Boots",
+        "Cursed Helmet",
+        "Dominance Ice",
+        "Guardian Helmet",
+        "Radiant Armor",
+        "Immortality"
+      ],
+      "counters": ["Lunox", "X.Borg", "Esmeralda"]
+    },
+    {
+      "hero": "Baxia",
+      "recommended_items": [
+        "Ice Hunter's Tough Boots",
+        "Dominance Ice",
+        "Cursed Helmet",
+        "Oracle",
+        "Immortality",
+        "Guardian Helmet"
+      ],
+      "counters": ["Lunox", "Karrie", "Valir"]
+    },
+    {
+      "hero": "Akai",
+      "recommended_items": [
+        "Ice Hunter's Tough Boots",
+        "Blade of the Heptaseas",
+        "Windtalker",
+        "Berserker's Fury",
+        "Haas's Claws",
+        "Malefic Roar"
+      ],
+      "counters": ["Lunox", "X.Borg", "Claude"]
+    },
+    {
+      "hero": "Barats",
+      "recommended_items": [
+        "Warrior Boots",
+        "Endless Battle",
+        "Guardian Helmet",
+        "Athena's Shield",
+        "Corrosion Scythe",
+        "Blade Armor"
+      ],
+      "counters": ["Karrie", "Claude", "Esmeralda"]
+    },
+    {
+      "hero": "Minotaur",
+      "recommended_items": [
+        "Tough Boots",
+        "Dominance Ice",
+        "Athena's Shield",
+        "Immortality",
+        "Oracle",
+        "Antique Cuirass"
+      ],
+      "counters": ["Lunox", "Claude", "X.Borg"]
+    },
+    {
+      "hero": "Atlas",
+      "recommended_items": [
+        "Tough Boots - Conceal",
+        "Dominance Ice",
+        "Cursed Helmet",
+        "Fleeting Time",
+        "Immortality",
+        "Antique Cuirass"
+      ],
+      "counters": ["Karrie", "Lunox", "X.Borg"]
+    },
+    {
+      "hero": "Gatotkaca",
+      "recommended_items": [
+        "Arcane Boots",
+        "Genius Wand",
+        "Divine Glaive",
+        "Holy Crystal",
+        "Golden Staff",
+        "Glowing Wand"
+      ],
+      "counters": ["Karrie", "X.Borg", "Lunox"]
+    },
+    {
+      "hero": "Belerick",
+      "recommended_items": [
+        "Tough Boots",
+        "Dominance Ice",
+        "Radiant Armor",
+        "Antique Cuirass",
+        "Cursed Helmet",
+        "Athena's Shield"
+      ],
+      "counters": ["Karrie", "Lunox", "Claude"]
+    }
+  ],
+  "Fighter": [
+    {
+      "hero": "Silvanna",
+      "recommended_items": ["Warrior Boots", "Endless Battle", "Blade of Despair", "Queen’s Wings", "Malefic Roar", "Immortality"],
+      "counters": ["Lunox", "Karrie", "Zhuxin"]
+    },
+    {
+      "hero": "Fredrinn",
+      "recommended_items": ["Tough Boots", "Dominance Ice", "Endless Battle", "Bloodlust Axe", "Blade Armor", "Immortality"],
+      "counters": ["Gusion", "Esmeralda", "Dyrroth"]
+    },
+    {
+      "hero": "Arlott",
+      "recommended_items": ["Arcane Boots", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Blood Wings"],
+      "counters": ["Chou", "Ruby", "Yu Zhong"]
+    },
+    {
+      "hero": "Badang",
+      "recommended_items": ["Warrior Boots", "Endless Battle", "Blade of Despair", "Wind of Nature", "Malefic Roar", "Queen’s Wings"],
+      "counters": ["Lunox", "Yu Zhong", "Phoeveus"]
+    },
+    {
+      "hero": "Freya",
+      "recommended_items": ["Warrior Boots", "Feather of Heaven", "Endless Battle", "Berserker’s Fury", "Malefic Roar", "Blade of Despair"],
+      "counters": ["Lunox", "Karrie", "Phoveus"]
+    },
+    {
+      "hero": "Thamuz",
+      "recommended_items": ["Tough Boots", "Dominance Ice", "Endless Battle", "Bloodlust Axe", "Haask’s Claws", "Blade Armor"],
+      "counters": ["Claude", "Esmeralda", "Ruby"]
+    },
+    {
+      "hero": "Alpha",
+      "recommended_items": ["Warrior Boots", "Endless Battle", "Soulreaver", "Blade of Despair", "Immortality", "Queen’s Wings"],
+      "counters": ["Lunox", "Yu Zhong", "Chou"]
+    },
+    {
+      "hero": "Gatotkaca",
+      "recommended_items": ["Warrior Boots", "Dominance Ice", "Blade Armor", "Antique Cuirass", "Immortality", "Cursed Helmet"],
+      "counters": ["Karrie", "Lunox", "X.Borg"]
+    },
+    {
+      "hero": "Phoeveus",
+      "recommended_items": ["Tough Boots", "Feather of Heaven", "Endless Battle", "Bloodlust Axe", "Malefic Roar", "Blade of Despair"],
+      "counters": ["Lunox", "Karrie", "Claude"]
+    },
+    {
+      "hero": "Cici",
+      "recommended_items": ["Tough Boots", "Endless Battle", "Blade of Despair", "Wind of Nature", "Immortality", "Malefic Roar"],
+      "counters": ["Lunox", "Esmeralda", "Gusion"]
+    },
+    {
+      "hero": "Chou",
+      "recommended_items": ["Warrior Boots", "Blade of Despair", "Endless Battle", "Blade Armor", "Immortality", "Queen’s Wings"],
+      "counters": ["Lunox", "Ruby", "Yin"]
+    },
+    {
+      "hero": "Jawhead",
+      "recommended_items": ["Warrior Boots", "Blade of Despair", "Endless Battle", "Hayabusa’s Claw", "Malefic Roar", "Immortality"],
+      "counters": ["Lunox", "Yu Zhong", "Claude"]
+    },
+    {
+      "hero": "Roger",
+      "recommended_items": ["Swift Boots", "Endless Battle", "Berserker’s Fury", "Windtalker", "Blade of Despair", "Malefic Roar"],
+      "counters": ["Lunox", "Gusion", "Zhuxin"]
+    },
+    {
+      "hero": "Guinevere",
+      "recommended_items": ["Warrior Boots", "Holy Crystal", "Lightning Truncheon", "Divine Glaive", "Blood Wings", "Fleeting Time"],
+      "counters": ["Chou", "Ruby", "Lunox"]
+    },
+    {
+      "hero": "Sun",
+      "recommended_items": ["Warrior Boots", "Endless Battle", "Blade of Despair", "Wind of Nature", "Immortality", "Bloodlust Axe"],
+      "counters": ["Lunox", "Ruby", "Esmeralda"]
+    },
+    {
+      "hero": "Yu Zhong",
+      "recommended_items": ["Tough Boots", "Dominance Ice", "Bloodlust Axe", "Endless Battle", "Immortality", "Blade Armor"],
+      "counters": ["Chou", "Gusion", "Esmeralda"]
+    }
+  ],
+  "Mage": [
+    {
+      "hero": "Zetian",
+      "recommended_items": ["Magic Shoes", "Enchanted Talisman", "Concentrated Energy", "Genius Wand", "Divine Glaive", "Blood Wings"],
+      "counters": ["Kagura", "Lunox", "Natalia"]
+    },
+    {
+      "hero": "Zhuxin",
+      "recommended_items": ["Arcane Boots", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Sky Piercer", "Blood Wings"],
+      "counters": ["Lunox", "Valentina", "Kagura"]
+    },
+    {
+      "hero": "Harith",
+      "recommended_items": ["Magic Shoes", "Feather of Heaven", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Fleeting Time"],
+      "counters": ["Chou", "Ruby", "Bruno"]
+    },
+    {
+      "hero": "Cecilion",
+      "recommended_items": ["Magic Shoes", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Blood Wings"],
+      "counters": ["Chou", "Kagura", "Valentina"]
+    },
+    {
+      "hero": "Valentina",
+      "recommended_items": ["Magic Shoes", "Concentrated Energy", "Clock of Destiny", "Holy Crystal", "Divine Glaive", "Blood Wings"],
+      "counters": ["Natalia", "Helcurt", "Lancelot"]
+    },
+    {
+      "hero": "Yve",
+      "recommended_items": ["Arcane Boots", "Clock of Destiny", "Lightning Truncheon", "Genius Wand", "Holy Crystal", "Blood Wings"],
+      "counters": ["Kagura", "Lunox", "Gusion"]
+    },
+    {
+      "hero": "Luo Yi",
+      "recommended_items": ["Magic Shoes", "Enchanted Talisman", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Fleeting Time"],
+      "counters": ["Kagura", "Lunox", "Gusion"]
+    },
+    {
+      "hero": "Vale",
+      "recommended_items": ["Magic Shoes", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Fleeting Time", "Blood Wings"],
+      "counters": ["Kagura", "Chou", "Lunox"]
+    },
+    {
+      "hero": "Vexana",
+      "recommended_items": ["Magic Shoes", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Blood Wings", "Concentrated Energy"],
+      "counters": ["Kagura", "Valentina", "Chou"]
+    },
+    {
+      "hero": "Aurora",
+      "recommended_items": ["Magic Shoes", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Blood Wings", "Fleeting Time"],
+      "counters": ["Chou", "Kagura", "Valentina"]
+    },
+    {
+      "hero": "Alice",
+      "recommended_items": ["Magic Shoes", "Enchanted Talisman", "Clock of Destiny", "Blood Wings", "Concentrated Energy", "Oracle"],
+      "counters": ["Kagura", "Valentina", "Ruby"]
+    },
+    {
+      "hero": "Kadita",
+      "recommended_items": ["Magic Shoes", "Enchanted Talisman", "Clock of Destiny", "Lightning Truncheon", "Divine Glaive", "Blood Wings"],
+      "counters": ["Kagura", "Lunox", "Valentina"]
+    },
+    {
+      "hero": "Selena",
+      "recommended_items": ["Magic Shoes", "Lightning Truncheon", "Divine Glaive", "Holy Crystal", "Fleeting Time", "Blood Wings"],
+      "counters": ["Natalia", "Helcurt", "Valentina"]
+    },
+    {
+      "hero": "Kimmy",
+      "recommended_items": ["Arcane Boots", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Genius Wand", "Divine Glaive"],
+      "counters": ["Chou", "Kagura", "Gusion"]
+    },
+    {
+      "hero": "Pharsa",
+      "recommended_items": ["Magic Shoes", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Genius Wand"],
+      "counters": ["Chou", "Natalia", "Gusion"]
+    },
+    {
+      "hero": "Chang'e",
+      "recommended_items": ["Magic Shoes", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Blood Wings"],
+      "counters": ["Chou", "Gusion", "Kagura"]
+    },
+    {
+      "hero": "Lylia",
+      "recommended_items": ["Magic Shoes", "Enchanted Talisman", "Clock of Destiny", "Holy Crystal", "Divine Glaive", "Blood Wings"],
+      "counters": ["Chou", "Kagura", "Valentina"]
+    },
+    {
+      "hero": "Eudora",
+      "recommended_items": ["Magic Shoes", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Concentrated Energy", "Fleeting Time"],
+      "counters": ["Chou", "Kagura", "Lunox"]
+    },
+    {
+      "hero": "Odette",
+      "recommended_items": ["Magic Shoes", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Concentrated Energy"],
+      "counters": ["Natalia", "Chou", "Valentina"]
+    },
+    {
+      "hero": "Cyclops",
+      "recommended_items": ["Magic Shoes", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Concentrated Energy", "Divine Glaive"],
+      "counters": ["Kagura", "Valentina", "Natalia"]
+    },
+    {
+      "hero": "Gord",
+      "recommended_items": ["Magic Shoes", "Clock of Destiny", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Concentrated Energy"],
+      "counters": ["Chou", "Gusion", "Valentina"]
+    }
+  ],
+  "Marksman": [
+    {
+      "hero": "Granger",
+      "recommended_items": ["Swift Boots", "Hunter Strike", "Endless Battle", "Berserker’s Fury", "Blade of Despair", "Malefic Roar"],
+      "counters": ["Chou", "Leomord", "Natalia"]
+    },
+    {
+      "hero": "Melissa",
+      "recommended_items": ["Swift Boots", "Malefic Gun", "Haas’s Claws", "Berserker’s Fury", "Demon Hunter Sword", "Malefic Roar"],
+      "counters": ["Natalia", "Aldous", "Karina"]
+    },
+    {
+      "hero": "Beatrix",
+      "recommended_items": ["Swift Boots", "Malefic Roar", "Demon Hunter Sword", "Haas’s Claws", "Corrosion Scythe", "Golden Staff"],
+      "counters": ["Natalia", "Kaja", "Karina"]
+    },
+    {
+      "hero": "Clint",
+      "recommended_items": ["Swift Boots", "Demon Hunter Sword", "Berserker’s Fury", "Windtalker", "Malefic Roar", "Haas’s Claws"],
+      "counters": ["Aldous", "Karina", "Leomord"]
+    },
+    {
+      "hero": "Yi Sun‑Shin",
+      "recommended_items": ["Ice Hunter’s Arcane Boots", "War Axe", "Endless Battle", "Malefic Roar", "Blade of Despair", "Winter Crown"],
+      "counters": ["Chou", "Natalia", "Aldous"]
+    },
+    {
+      "hero": "Bronzo (Bruno)",
+      "recommended_items": ["Swift Boots", "Blade of the Heptaseas", "Windtalker", "Berserker’s Fury", "Endless Battle", "Malefic Roar"],
+      "counters": ["Chou", "Leomord", "Gusion"]
+    },
+    {
+      "hero": "Wanwan",
+      "recommended_items": ["Swift Boots", "Demon Hunter Sword", "Sea Halberd", "Hunter Strike", "Golden Staff", "Great Dragon Spear"],
+      "counters": ["Chou", "Aldous", "Leomord"]
+    },
+    {
+      "hero": "Irithel",
+      "recommended_items": ["Swift Boots", "Windtalker", "Berserker’s Fury", "Haas’s Claws", "Great Dragon Spear", "Malefic Roar"],
+      "counters": ["Aldous", "Karina", "Chou"]
+    },
+    {
+      "hero": "Claude",
+      "recommended_items": ["Swift Boots", "Demon Hunter Sword", "Haas’s Claws", "Berserker’s Fury", "Windtalker", "Blade of Despair"],
+      "counters": ["Aldous", "Chou", "Natalia"]
+    },
+    {
+      "hero": "Ixia (Ixia)",
+      "recommended_items": ["Swift Boots", "Corrosion Scythe", "Demon Hunter Sword", "Golden Staff", "Wind of Nature", "Malefic Roar"],
+      "counters": ["Chou", "Leomord", "Aldous"]
+    },
+    {
+      "hero": "Miya",
+      "recommended_items": ["Swift Boots", "Windtalker", "Golden Staff", "Berserker’s Fury", "Malefic Roar", "Demon Hunter Sword"],
+      "counters": ["Karina", "Leomord", "Aldous"]
+    },
+    {
+      "hero": "Lesley",
+      "recommended_items": ["Swift Boots", "Berserker’s Fury", "Endless Battle", "Blade of Despair", "Windtalker", "Hunter Strike"],
+      "counters": ["Aldous", "Chou", "Natalia"]
+    },
+    {
+      "hero": "Popol and Kupa",
+      "recommended_items": ["Swift Boots", "Blade of Despair", "Hunter Strike", "Endless Battle", "Windtalker", "Haas’s Claws"],
+      "counters": ["Chou", "Kaja", "Karina"]
+    },
+    {
+      "hero": "Brody",
+      "recommended_items": ["Warrior Boots", "Blade of the Heptaseas", "Blade of Despair", "Malefic Roar", "Rose Gold Meteor", "Hunter Strike"],
+      "counters": ["Natalia", "Leomord", "Karina"]
+    },
+    {
+      "hero": "Edith",
+      "recommended_items": ["Tough Boots", "Feather of Heaven", "Oracle", "Antique Cuirass", "Dominance Ice", "Immortality"],
+      "counters": ["Chou", "Kaja", "Aldous"]
+    },
+    {
+      "hero": "Kimmy",
+      "recommended_items": ["Ice Hunter’s Arcane Boots", "Genius Wand", "Glowing Wand", "Ice‑Queen Wand", "Holy Crystal", "Divine Glaive"],
+      "counters": ["Chou", "Gusion", "Karina"]
+    },
+    {
+      "hero": "Moskov",
+      "recommended_items": ["Swift Boots", "Windtalker", "Haas’s Claws", "Berserker’s Fury", "Great Dragon Spear", "Malefic Roar"],
+      "counters": ["Aldous", "Karina", "Leomord"]
+    },
+    {
+      "hero": "Natan",
+      "recommended_items": ["Swift Boots", "Feather of Heaven", "Genius Wand", "Endless Battle", "Blade of Despair", "Malefic Roar"],
+      "counters": ["Chou", "Aldous", "Natalia"]
+    }
+  ],
+  "Support": [
+    {
+      "hero": "Rafaela",
+      "recommended_items": ["Tough Boots – Favor", "Enchanted Talisman", "Necklace of Durance", "Oracle", "Immortality", "Fleeting Time"],
+      "counters": ["Natalia", "Helcurt", "Gusion"]
+    },
+    {
+      "hero": "Estes",
+      "recommended_items": ["Demon Shoes", "Fleeting Time", "Oracle", "Enchanted Talisan", "Dominance Ice", "Immortality"],
+      "counters": ["Lunox", "Gusion", "Natalia"]
+    },
+    {
+      "hero": "Diggie",
+      "recommended_items": ["Tough Boots – Encourage", "Dominance Ice", "Athena's Shield", "Immortality", "Antique Cuirass", "Guardian Helmet"],
+      "counters": ["Helcurt", "Gusion", "Chou"]
+    },
+    {
+      "hero": "Kaja",
+      "recommended_items": ["Tough Boots – Dire Hit", "Dominance Ice", "Fleeting Time", "Athena's Shield", "Immortality", "Antique Cuirass"],
+      "counters": ["Lunox", "Natalia", "Natan"]
+    },
+    {
+      "hero": "Angela",
+      "recommended_items": ["Enchanted Talisman", "Tough Boots – Favor", "Brute Force Breastplate", "Dominance Ice", "Immortality", "Athena's Shield"],
+      "counters": ["Natalia", "Helcurt", "Gusion"]
+    },
+    {
+      "hero": "Mathilda",
+      "recommended_items": ["Tough Boots – Favor", "Bloodlust Axe", "Brute Force Breastplate", "Dominance Ice", "Immortality", "Fleeting Time"],
+      "counters": ["Lunox", "Natalia", "Chou"]
+    },
+    {
+      "hero": "Floryn",
+      "recommended_items": ["Lantern of Hope", "Tough Boots – Favor", "Dominance Ice", "Oracle", "Fleeting Time", "Immortality"],
+      "counters": ["Lunox", "Helcurt", "Valentina"]
+    },
+    {
+      "hero": "Carmilla",
+      "recommended_items": ["Demon Shoes", "Genius Wand", "Antique Cuirass", "Brute Force Breastplate", "Glowing Wand", "Oracle"],
+      "counters": ["Natalia", "Karina", "Gusion"]
+    },
+    {
+      "hero": "Faramis",
+      "recommended_items": ["Enchanted Talisman", "Magic Shoes", "Lightning Truncheon", "Glowing Wand", "Fleeting Time", "Divine Glaive"],
+      "counters": ["Natalia", "Chou", "Gusion"]
+    },
+    {
+      "hero": "Kalea",
+      "recommended_items": ["Tough Boots", "Enchanted Talisan", "Athena's Shield", "Oracle", "Antique Cuirass", "Fleeting Time"],
+      "counters": ["Lunox", "Natalia", "Claude"]
+    }
+  ],
+  "Assassin": [
+    {
+      "hero": "Hayabusa",
+      "recommended_items": ["Swift Boots", "Blade of Despair", "Endless Battle", "Malefic Roar", "Queen’s Wings", "Immortality"],
+      "counters": ["Helcurt", "Natalia", "Ling"]
+    },
+    {
+      "hero": "Julian",
+      "recommended_items": ["Warrior Boots", "Endless Battle", "Bloodlust Axe", "Blade Armor", "Immortality", "Queen’s Wings"],
+      "counters": ["Chou", "Ruby", "Lancelot"]
+    },
+    {
+      "hero": "Yi Sun‑Shin",
+      "recommended_items": ["Swift Boots", "War Axe", "Endless Battle", "Blade of Despair", "Winter Crown", "Malefic Roar"],
+      "counters": ["Natalia", "Aldous", "Chou"]
+    },
+    {
+      "hero": "Ling",
+      "recommended_items": ["Boots of Tranquility", "Windtalker", "Blade of Despair", "Wind of Nature", "Blade Armor", "Immortality"],
+      "counters": ["Chou", "Hayabusa", "Natalia"]
+    },
+    {
+      "hero": "Fanny",
+      "recommended_items": ["Swift Boots", "Endless Battle", "Malefic Roar", "Blade Armor", "Immortality", "Queen’s Wings"],
+      "counters": ["Saberl", "Lancelot", "Alucard"]
+    },
+    {
+      "hero": "Gusion",
+      "recommended_items": ["Orb of the Magi", "Lightning Truncheon", "Holy Crystal", "Divine Glaive", "Glowing Wand", "Blood Wings"],
+      "counters": ["Chou", "Lancelot", "Valentina"]
+    },
+    {
+      "hero": "Joy",
+      "recommended_items": ["Magic Shoes", "Enchanted Talisan", "Concentrated Energy", "Genius Wand", "Holy Crystal", "Blood Wings"],
+      "counters": ["Chou", "Gusion", "Yin"]
+    },
+    {
+      "hero": "Lancelot",
+      "recommended_items": ["Swift Boots", "Blade of Despair", "Endless Battle", "Malefic Roar", "Blade Armor", "Immortality"],
+      "counters": ["Chou", "Ling", "Natalia"]
+    },
+    {
+      "hero": "Aamon",
+      "recommended_items": ["Swift Boots", "Endless Battle", "Blade of Despair", "Immortality", "Queen’s Wings", "Malefic Roar"],
+      "counters": ["Natalia", "Ling", "Helcurt"]
+    },
+    {
+      "hero": "Benedetta",
+      "recommended_items": ["Swift Boots", "Blade of the Heptaseas", "Endless Battle", "Malefic Roar", "Blade Armor", "Immortality"],
+      "counters": ["Helcurt", "Ling", "Chou"]
+    },
+    {
+      "hero": "Helcurt",
+      "recommended_items": ["Swift Boots", "Endless Battle", "Blade of Despair", "Hunter Strike", "Sea Halberd", "Malefic Roar"],
+      "counters": ["Chou", "Lancelot", "Ling"]
+    },
+    {
+      "hero": "Nolan",
+      "recommended_items": ["Swift Boots", "Endless Battle", "Blade of Despair", "Haas’s Claws", "Windtalker", "Malefic Roar"],
+      "counters": ["Chou", "Ling", "Natalia"]
+    },
+    {
+      "hero": "Saber",
+      "recommended_items": ["Swift Boots", "Bloodlust Axe", "Blade of Despair", "Blade Armor", "Queen’s Wings", "Immortality"],
+      "counters": ["Ling", "Natalia", "Helcurt"]
+    },
+    {
+      "hero": "Natalia",
+      "recommended_items": ["Blade of the Heptaseas", "Swift Boots", "Hunter Strike", "Blade of Despair", "Sea Halberd", "Immortality"],
+      "counters": ["Ling", "Lancelot", "Hayabusa"]
+    }
+  ]
+};
+    // =======================
+    // SELESAI ISI DATA
+    // =======================
+
+    function searchHero() {
+      const name = document.getElementById("heroName").value.toLowerCase();
+      let found = null, roleName = "";
+
+      for (const role in data) {
+        for (const hero of data[role]) {
+          if (hero.hero.toLowerCase() === name) {
+            found = hero;
+            roleName = role;
+            break;
+          }
+        }
+        if (found) break;
+      }
+
+      const resultDiv = document.getElementById("result");
+      if (found) {
+        resultDiv.innerHTML = `
+          <h2>${found.hero} (${roleName})</h2>
+          <p><strong>Recommended Items:</strong> ${found.recommended_items.join(", ")}</p>
+          <p><strong>Counters:</strong> ${found.counters.join(", ")}</p>
+        `;
+      } else {
+        resultDiv.innerHTML = "<p>Hero tidak ditemukan.</p>";
+      }
+    }
+
+    function showRole() {
+      const role = document.getElementById("roleSelect").value;
+      const resultDiv = document.getElementById("result");
+
+      if (role && data[role]) {
+        const heroList = data[role].map(h => h.hero).join(", ");
+        resultDiv.innerHTML = `
+          <h2>Daftar Hero ${role}</h2>
+          <p>${heroList}</p>
+        `;
+      } else {
+        resultDiv.innerHTML = "<p>Pilih role yang valid.</p>";
+      }
+    }
+  </script>
+</body>
+</html>
